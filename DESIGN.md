@@ -2,7 +2,7 @@
 name: "prady. portfolio"
 specVersion: "alpha"
 colors:
-  surface: "#F6F2EA"
+  surface: "#FFFFFF"
   ink: "#1A1A1A"
   primary: "#B3263A"
   primary-tint: "#F3D6DA"
@@ -51,7 +51,7 @@ The identity grows from the full stop in the wordmark: find the system, then mak
 
 ## Normative tokens
 
-- **Surface:** Paper `#F6F2EA`. A deliberate brand colour (warm paper, like a sketchbook page), not a default.
+- **Surface:** Paper `#FFFFFF`. A deliberate brand colour (warm paper, like a sketchbook page), not a default.
 - **Ink:** `#1A1A1A` for text, outlines and the wordmark.
 - **Point Red:** `#B3263A`, about 3% of any layout. One red point per view: a full stop, a node, a marker, a bullet or a brush highlight.
 - **Teal:** `#0F766E`, only for product screens, data and AI notes.
@@ -65,3 +65,16 @@ The identity grows from the full stop in the wordmark: find the system, then mak
 - No rows of identical rounded cards: facts are a ticket strip, numbers live in sentences, quotes are torn notes, lists are ruled.
 - One hand-drawn figure per story beat, never decorative.
 - No em dashes, no exclamation marks, no invented numbers.
+
+## Build rules (apply to every UI build)
+
+- **Nested corners:** inner radius = outer radius minus the padding between them.
+- **Borders:** alpha colours, not solid hex, e.g. `rgb(0 0 0 / 0.12)`, so they blend into whatever sits behind.
+- **Palettes:** define colours in OKLCH, not HSL, so equal lightness looks equal.
+- **Gradients:** always interpolate in OKLCH, e.g. `linear-gradient(90deg in oklch, blue, orange)`.
+- **Icons:** stroke width matches the weight of the label beside them.
+- **Carousels:** fade both edges with `mask: linear-gradient(90deg, transparent, black 15% 85%, transparent)`.
+- **Icon swaps:** blur the outgoing icon while it fades (`filter: blur(4px)`).
+- **Dark mode:** depth comes from lighter surfaces, not shadows.
+- **Full-screen sections:** `100dvh`, never `100vh`.
+- **Product photos on white:** `mix-blend-mode: multiply` so the white drops out.

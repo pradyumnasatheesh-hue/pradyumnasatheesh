@@ -1,6 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics (G-HZD4JS4NG3) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HZD4JS4NG3"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-HZD4JS4NG3');
+(function(){
+  var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  function ev(n,p){try{gtag('event',n,p||{});}catch(e){}}
+  window.pradyTrack=ev;
+  /* clicks that matter: resume, email, LinkedIn, other case studies */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',t=(a.textContent||'').trim().slice(0,60);
+    if(/resume/i.test(h))ev('resume_open',{from_page:page,link_text:t});
+    else if(/^mailto:/i.test(h))ev('contact_click',{method:'email',from_page:page});
+    else if(/linkedin\.com/i.test(h))ev('contact_click',{method:'linkedin',from_page:page});
+    else if(/case-study\.html/i.test(h))ev('case_study_open',{case_study:h.replace('.html','').split('/').pop(),from_page:page});
+  },true);
+  /* how far each reader gets: one event per section heading reached, in order, even on fast scrolls */
+  if(!/case-study/.test(page))return;
+  function start(){
+    var hs=[].slice.call(document.querySelectorAll('main h2, section h2, article h2')).filter(function(x,i,a){return a.indexOf(x)===i;});
+    var n=hs.length,next=0,busy=false;if(!n)return;
+    function check(){busy=false;var line=window.innerHeight*0.65;
+      while(next<n&&hs[next].getBoundingClientRect().top<line){var x=hs[next];next++;
+        ev('case_section',{case_study:page,section:(x.textContent||'').replace(/\s+/g,' ').trim().slice(0,90),section_number:next,sections_total:n,percent_through:Math.round(next/n*100)});
+        if(next===n){ev('case_study_finished',{case_study:page});window.removeEventListener('scroll',on);}}}
+    function on(){if(!busy){busy=true;requestAnimationFrame(check);}}
+    window.addEventListener('scroll',on,{passive:true});check();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resume</title>
@@ -12,22 +45,24 @@
 <meta name="description" content="Resume of Pradyumna Satheesh, product and service designer, MS HCI/d at Indiana University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat+Brush&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap">
-<style>@font-face{font-family:"Voice";font-weight:400;font-display:swap;size-adjust:80%;src:url(a/voice-400.woff2) format("woff2")}@font-face{font-family:"Voice";font-weight:500 800;font-display:swap;size-adjust:80%;src:url(a/voice-600.woff2) format("woff2")}
+<style>@font-face{font-family:"Pen";font-weight:100 900;font-display:swap;size-adjust:90%;src:url(a/pen-300.woff2) format("woff2")}
+@font-face{font-family:"PenB";font-weight:100 900;font-display:swap;size-adjust:90%;src:url(a/pen-400.woff2) format("woff2")}
+@font-face{font-family:"Voice";font-weight:400;font-display:swap;size-adjust:80%;src:url(a/voice-400.woff2) format("woff2")}@font-face{font-family:"Voice";font-weight:500 800;font-display:swap;size-adjust:80%;src:url(a/voice-600.woff2) format("woff2")}
 /* Layout: one reading column of generous bands. Text sits in a narrow measure, product screens break out wide. */
 :root{
-  --paper:#F6F2EA; --sand:#E9E3D6; --line:#DDD6C8; --ink:#1A1A1A; --head:#333333; --body:#45413A;
-  --soft:#6A655C; --dim:#A39D90; --red:#B3263A; --red-deep:#8F1D2E; --red-tint:#F3D6DA; --white:#FFFFFF;
-  --teal:#0F766E; --teal-deep:#0F5E57; --teal-tint:#E6F2F0;
+  --paper:oklch(96.2% 0.011 84.6); --sand:oklch(91.7% 0.018 84.6); --line:oklch(87.8% 0.020 84.6); --ink:oklch(21.8% 0.000 0.0); --head:oklch(32.1% 0.000 0.0); --body:oklch(37.7% 0.012 84.6);
+  --soft:oklch(50.9% 0.014 84.6); --dim:oklch(69.7% 0.020 84.6); --red:oklch(50.5% 0.176 19.1); --red-deep:oklch(42.9% 0.148 18.5); --red-tint:oklch(90.1% 0.033 8.3); --white:oklch(100.0% 0.000 0.0);
+  --teal:oklch(51.1% 0.086 186.4); --teal-deep:oklch(43.6% 0.072 185.7); --teal-tint:oklch(95.2% 0.013 185.1);
   --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --hand:"Voice",Caveat,"Segoe Print","Comic Sans MS",cursive;
-  --brush:"Caveat Brush",Caveat,"Segoe Print",cursive;
+  --hand:"Pen",Caveat,"Segoe Print","Comic Sans MS",cursive;
+  --brush:"PenB",Caveat,"Segoe Print",cursive;
   --ui:"DM Sans",Inter,system-ui,sans-serif;
   --band:clamp(96px,13vw,176px);
   color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-}
+--a-ink:oklch(11.3% 0.003 196.8 / 0.91);--a-line:oklch(39.8% 0.069 81.4 / 0.16);--a-dim:oklch(24.0% 0.037 86.2 / 0.40);--a-head:oklch(12.2% 0.006 261.6 / 0.81);--a-soft:oklch(17.1% 0.022 85.7 / 0.62);--a-body:oklch(15.7% 0.018 84.6 / 0.77);--a-sand:oklch(48.7% 0.081 86.2 / 0.10);}
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;overflow-x:hidden}
+body{margin:0;background:var(--paper) url(a/paper.webp) repeat;background-size:640px 640px;color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;overflow-x:hidden}
 img{max-width:100%}
 a{color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
@@ -64,17 +99,17 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 @keyframes ball{0%{opacity:0;transform:translateY(-44px)}45%{opacity:1;transform:translateY(0) scale(1.3,.65)}65%{transform:translateY(-12px) scale(.94,1.1)}82%{transform:translateY(0) scale(1.12,.86)}100%{transform:none}}
 @keyframes idle{0%,86%,100%{transform:none}90%{transform:translateY(-9px) scale(.94,1.1)}94%{transform:translateY(0) scale(1.18,.78)}97%{transform:translateY(-3px)}}
 .nav nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.card{background:var(--white);border:1.5px solid var(--line);border-radius:22px}
+.card{background:var(--white);border:1.5px solid var(--a-line);border-radius:22px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .facts>div{padding:22px 24px;display:flex;flex-direction:column;gap:6px}
 .facts b{font-size:20px;font-weight:600;letter-spacing:-0.02em;line-height:1.25}
-.facts .dark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.facts .dark{background:var(--ink);border-color:var(--a-ink);color:var(--paper)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
 .two.even{grid-template-columns:1fr 1fr;align-items:stretch}
 .two.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 .aside{display:flex;align-items:flex-end;gap:6px;max-width:720px}
 .aside img{flex:none;width:clamp(110px,14vw,150px);height:auto}
-.pnote{background:var(--white);border:1.5px solid var(--ink);border-radius:18px;padding:18px 22px;box-shadow:0 12px 28px rgba(26,26,26,.10);display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.pnote{background:var(--white);border:1.5px solid var(--a-ink);border-radius:18px;padding:18px 22px;box-shadow:0 12px 28px rgba(26,26,26,.10);display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
 .pnote b{font-size:13px;font-weight:700;color:var(--red)}
 .pnote p{font:600 25px/1.22 var(--hand)}
 .tier{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:14px 18px;border-radius:14px;background:var(--paper)}
@@ -82,9 +117,9 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .tier .sees{margin-left:auto;font:600 21px/1.15 var(--hand);color:var(--teal-deep);text-align:right}
 .scroller{overflow:visible}
 .stage{border-radius:24px;padding:clamp(20px,3vw,40px);display:flex;align-items:center;justify-content:center;gap:20px}
-.node{background:var(--white);border:1.5px solid var(--ink);border-radius:14px;padding:11px 14px;font-size:15px;font-weight:600;line-height:1.25;text-align:center}
+.node{background:var(--white);border:1.5px solid var(--a-ink);border-radius:14px;padding:11px 14px;font-size:15px;font-weight:600;line-height:1.25;text-align:center}
 .flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
-.quote{padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:18px;border-color:var(--ink)}
+.quote{padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:18px;border-color:var(--a-ink)}
 .quote blockquote{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-0.02em;line-height:1.3}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stats>div{padding:26px}
@@ -97,7 +132,7 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 .rmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;color:var(--body)}
 .rmeta a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .rmeta a:hover{text-decoration-color:var(--red)}
-.rsec{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 40px;padding:clamp(34px,4.5vw,54px) 0;border-top:1.5px solid var(--line)}
+.rsec{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 40px;padding:clamp(34px,4.5vw,54px) 0;border-top:1.5px solid var(--a-line)}
 .rsec>h2{font:400 30px/1 var(--brush);color:var(--red);margin:0;padding-top:4px}
 .ritem{display:flex;flex-direction:column;gap:8px}
 .ritem+.ritem{margin-top:34px}
@@ -115,9 +150,13 @@ h1,h2,h3,p,figure,blockquote{margin:0}
 @media (max-width:860px){body{font-size:17px}.rsec{grid-template-columns:1fr;gap:14px}.rhead{grid-template-columns:1fr}.rhead img{width:150px;order:-1}.rskill{grid-template-columns:1fr;gap:2px}.rskill b{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.nav,footer,.ract,.rhead img{display:none!important}body{background:#fff;font-size:11pt}.rsec{grid-template-columns:1fr;padding:10pt 0;gap:4pt}.rsec>h2{font:700 11pt var(--ui);color:#000}.rname{font-size:24pt}.ritem li,.rskill,.rorg,.rmeta{font-size:10pt}.rrow b{font-size:11pt}.rrow span{font:400 10pt var(--ui)}.rsum{font-size:10.5pt}.ritem+.ritem{margin-top:10pt}}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:var(--band);padding-block:26px;border-top:1.5px solid var(--line);font-size:15px;color:var(--soft)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:var(--band);padding-block:26px;border-top:1.5px solid var(--a-line);font-size:15px;color:var(--soft)}
 
 .li{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:#0A66C2;color:#fff;font:600 15px Inter,sans-serif;text-decoration:none}.li:hover{background:#004182}
+.li.bh{background:oklch(52.2% 0.250 263.4)}
+.cvbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--ink);color:oklch(100% 0 0);font:500 15px/1 Inter,var(--sans);text-decoration:none;transition:background-color .2s}.cvbtn:hover{background:var(--red)}.cvbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.aipair{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;max-width:34em;margin-top:6px;font-size:16px;line-height:1.45}.aipair dt{font-weight:600;color:var(--ink)}.aipair dd{margin:0;color:var(--body,#45413A)}
+.lede{font-size:19px;color:var(--body,#45413A);margin-top:16px;max-width:30em}
 </style>
 </head>
 <body>
@@ -125,8 +164,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <header class="wrap nav">
   <a class="logo" href="index.html" aria-label="Prady, home"><span class="lt" style="--i:0">p</span><span class="lt" style="--i:1">r</span><span class="lt" style="--i:2">a</span><span class="lt" style="--i:3">d</span><span class="lt" style="--i:4">y</span><span class="dw"><i>.</i></span></a>
   <nav aria-label="Primary">
-    <a class="tx" href="index.html#work">My work</a>
-    <a class="tx" href="index.html#how">How I work</a>
+    <a class="tx" href="index.html#work">Work</a>
+    <a class="tx" href="index.html#how">Process</a>
     <a class="tx" href="index.html#about">About</a>
     <a class="hb on" href="resume.html">Resume</a>
   </nav>
@@ -138,14 +177,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
       <div class="stack" style="gap:18px">
         <h1 class="rname">Pradyumna Satheesh</h1>
         <p class="rsum">Product and service designer. <span class="hl">2.5 years</span> in design research and platform delivery before graduate school, now finishing an MS in HCI/d at Indiana University.</p>
-        <div class="rmeta"><span>Bloomington, IN</span><a href="mailto:pradyumnasatheesh@gmail.com">pradyumnasatheesh@gmail.com</a><a href="https://linkedin.com/in/pradyumnasatheesh">LinkedIn</a><span>Graduating May 2027</span></div>
+        <div class="rmeta"><span>Bloomington, IN</span><a href="mailto:pradyumnasatheesh@gmail.com">pradyumnasatheesh@gmail.com</a><a href="https://linkedin.com/in/pradyumnasatheesh">LinkedIn</a><a href="https://www.behance.net/pradyumsach">Behance</a><span>Graduating May 2027</span></div>
         <div class="ract"><a class="hb on" href="Pradyumna-Satheesh-Resume.pdf" download>Download PDF</a><a class="hb" href="index.html#work">See the work</a></div>
       </div>
       <img src="a/bust.png" alt="Line drawing of Prady">
     </div>
   </section>
   <div class="wrap">
-    <section class="rsec"><h2>Experience</h2><div><div class="ritem"><div class="rrow"><b>Service Designer</b><span>Jul 2024 to Jan 2025</span></div><span class="rorg">Dots by Ooloi Labs, Remote <a class="tx" style="margin:0 0 0 6px;font-size:15px" href="highlight-case-study.html">Read the case study</a></span><ul><li>Led the Make A Difference storytelling project from discovery workshops to launch: one platform where 2,000+ volunteers a year across 90+ chapters report weekly, for an NGO serving 5,000+ students.</li><li>Replaced a long written report with a WhatsApp chatbot of 7 to 8 short questions that takes 10 to 15 minutes, after the first round of testing showed volunteers would not write detailed reports.</li><li>Set up 4 role-based views, from field volunteer to leadership, plus batch registration, regional tagging and AI annotation of stories; tested every client-facing feature and launched with zero critical issues.</li><li>Benchmarked Dovetail, NVivo and MaxQDA; founders used the framework to set the roadmap.</li></ul></div><div class="ritem"><div class="rrow"><b>Design Researcher</b><span>Jul 2022 to Jun 2024</span></div><span class="rorg">BLG Group, Bengaluru, India</span><ul><li>Ran 100+ research studies across 40+ manufacturing sites (usability tests, contextual interviews, ethnographic field studies) to find product positioning and design opportunities for automotive tools.</li><li>Cut product rejections 60% by testing prototypes with operators and feeding results into each build.</li><li>Translated research on mechanical workflows into design changes for motor coil products, contributing to a 150% efficiency increase in coil designs and a 43% increase in sales for the product line.</li></ul></div></div></section>
+    <section class="rsec"><h2>Experience</h2><div><div class="ritem"><div class="rrow"><b>Service Designer</b><span>Jul 2024 to Jan 2025</span></div><span class="rorg">Ooloi Labs, Bengaluru, Remote <a class="tx" style="margin:0 0 0 6px;font-size:15px" href="highlight-case-study.html">Read the case study</a></span><ul><li>Led a storytelling platform for a national mentoring NGO from discovery workshops to launch: one platform where 2,000+ volunteers a year across 90+ chapters report weekly, for an NGO serving 5,000+ students.</li><li>Replaced a long written report with a WhatsApp chatbot of 7 to 8 short questions that takes 10 to 15 minutes, after the first round of testing showed volunteers would not write detailed reports.</li><li>Set up 4 role-based views, from field volunteer to leadership, plus batch registration, regional tagging and AI annotation of stories; tested every client-facing feature and launched with zero critical issues.</li><li>Benchmarked Dovetail, NVivo and MaxQDA; founders used the framework to set the roadmap.</li></ul></div><div class="ritem"><div class="rrow"><b>Design Researcher</b><span>Jul 2022 to Jun 2024</span></div><span class="rorg">BLG Group, Bengaluru, India</span><ul><li>Ran 100+ research studies across 40+ manufacturing sites (usability tests, contextual interviews, ethnographic field studies) to find product positioning and design opportunities for automotive tools.</li><li>Cut product rejections 60% by testing prototypes with operators and feeding results into each build.</li><li>Translated research on mechanical workflows into design changes for motor coil products, contributing to a 150% efficiency increase in coil designs and a 43% increase in sales for the product line.</li></ul></div></div></section>
     <section class="rsec"><h2>Projects</h2><div><div class="ritem"><div class="rrow"><b>IUCAT library catalog redesign</b></div><span class="rorg">Indiana University Libraries, team of 8 <a class="tx" style="margin:0 0 0 6px;font-size:15px" href="iucat-case-study.html">Read the case study</a></span><ul><li>Proposed the Basket, a flow for requesting several books in one go, after task walkthroughs with students showed that a single &quot;Select&quot; checkbox was standing in for both saving and requesting.</li><li>Benchmarked 7 peer catalogs and interviewed 3 librarians; delivered 5 feature sets to the library&#x27;s UX team in IU&#x27;s Rivet design system, with developer notes covering keyboard accessibility.</li></ul></div><div class="ritem"><div class="rrow"><b>Audience segment builder</b></div><span class="rorg">Salesforce, sponsored studio project, in progress</span><ul><li>Unifying how marketers build audience segments, with AI assistance, in Salesforce&#x27;s design system.</li></ul></div><div class="ritem"><div class="rrow"><b>Packaging for informal food vendors</b></div><span class="rorg">Self-initiated field research, Hyderabad</span><ul><li>Studied 50+ street food vendors to trace chemical migration from printed packaging, mapped supply chain and unit costs, and designed sustainable packaging that women&#x27;s self-help groups can make.</li></ul></div></div></section>
     <section class="rsec"><h2>Education</h2><div><div class="ritem"><div class="rrow"><b>MS, Human-Computer Interaction Design</b><span>expected May 2027</span></div><span class="rorg">Indiana University Bloomington, Luddy School of Informatics, Computing, and Engineering</span></div><div class="ritem"><div class="rrow"><b>BDes, Product Design</b><span>Jul 2022</span></div><span class="rorg">Jawaharlal Nehru Architecture and Fine Arts University, Hyderabad, India</span></div></div></section>
     <section class="rsec"><h2>Skills</h2><div class="rskill"><b>Design</b><span>Product design, interaction design, prototyping, information architecture, design systems</span><b>Research</b><span>User research, usability testing, contextual interviews, journey mapping, service blueprints</span><b>Tools</b><span>Figma, Miro, Framer, Dovetail, Adobe Creative Suite, Rivet (IU design system), HTML, CSS</span></div></section>
@@ -154,7 +193,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 
 <footer class="wrap">
   <span>© 2026 Pradyumna Satheesh. MS HCI, Indiana University Bloomington.</span>
-  <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="tx" href="index.html">Back home</a><a class="li" href="https://www.linkedin.com/in/pradyumnasatheesh" target="_blank" rel="noopener">LinkedIn</a><a class="hb on" href="mailto:pradyumnasatheesh@gmail.com?subject=Hello%20Prady">Say hi</a></span>
+  <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="tx" href="index.html">Back home</a><a class="li" href="https://www.linkedin.com/in/pradyumnasatheesh" target="_blank" rel="noopener">LinkedIn</a><a class="li bh" href="https://www.behance.net/pradyumsach" target="_blank" rel="noopener">Behance</a><a class="hb on" href="mailto:pradyumnasatheesh@gmail.com?subject=Hello%20Prady">Say hi</a></span>
 </footer>
 </body>
 </html>
