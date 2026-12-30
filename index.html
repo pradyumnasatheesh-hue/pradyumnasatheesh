@@ -539,6 +539,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
 .soongrid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .wsoon{display:flex;flex-direction:column;gap:6px}
 .wsoon .wtitle{font-size:19px;line-height:1.3;letter-spacing:-.01em;margin-top:18px}
+.playgrid{margin-top:clamp(56px,7vw,88px)}.playgrid .wsoon{align-items:center;text-align:center}.playgrid .wsoon>a:first-child{display:block;width:100%}.playgrid img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid rgb(0 0 0 / 0.12)}.playgrid .wtitle{font-size:24px}
 .wsoon .wmeta{font-size:14px}
 @media (max-width:700px){.soongrid{grid-template-columns:1fr}}
 @media (min-width:901px){.hero .copy{position:relative;z-index:2}.hero .me2{position:relative;z-index:1;width:min(44vw,580px);max-width:none;justify-self:end;margin-right:-2%}}
@@ -753,7 +754,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
     { id: 'cities', impact: 'Presented to a Swiggy founder', tags: ['Systems thinking', 'Product design', 'Design system'], kind: ['Product'], title: 'I rebuilt a city guide and its transit card as one product', org: 'Hyderabad EXO, a systems thinking project', role: 'product and system design', metric: '31 screens, 4 card tiers, 1 design system', blurb: 'A guide to what makes Hyderabad itself, vetted by curators, and the ONE card that pays for the ride. Design system, app and card, designed as one product.', href: 'smart-cities-case-study.html', read: '7 min read', tone: 'teal' },
     { id: 'dots', impact: '2,000+ volunteers, 90+ chapters, one platform', tags: ['Service design', 'AI', 'Project lead'], kind: ['Service'], title: 'I led one platform where an NGO’s volunteer stories meet its program data', org: 'Highlight, a rebuild of an NGO data platform', role: 'project lead, service design', metric: '2,000+ volunteers a year, 90+ chapters', blurb: 'Volunteers tell a WhatsApp bot what happened that week. The platform turns it into tagged stories, patterns and role-based views, so leaders, organisers and volunteers act on the same picture.', href: 'highlight-case-study.html', read: '7 min read', tone: 'teal' },
     { id: 'iucat', impact: '5 feature sets handed off to IU Libraries', tags: ['User research', 'Usability testing', 'Interaction design'], kind: ['Research'], title: 'I helped 100K+ library users find the save button', org: 'IU Libraries, sponsor project', role: 'designer and researcher, team of 8', metric: '5 feature sets handed off', blurb: 'IUCAT serves nine campuses, and most people could not find how to save a book. I split saving from requesting and designed five features inside the Rivet design system.', href: 'iucat-case-study.html', read: '4 min read', tone: 'blue' },
-    { id: 'salesforce', impact: 'Case study in the works', tags: ['AI', 'Product design'], kind: ['Product'], title: 'I am unifying how marketers build segments, with AI', org: 'Salesforce, class sponsor', role: 'in progress this semester', metric: 'Case study in the works', blurb: 'Several segment-building tools, one confused marketer. We are bringing them into a single flow with AI assistance and a shared design system.', href: null, status: 'in progress', tone: 'sand' },
+    { id: 'salesforce', impact: 'Case study in the works', tags: ['AI', 'Product design'], kind: ['Product'], title: 'I am unifying how marketers build segments, with AI', org: 'Salesforce, sponsored project', role: 'case study coming soon', metric: 'Case study in the works', blurb: 'Several segment-building tools, one confused marketer. We are bringing them into a single flow with AI assistance and a shared design system.', href: null, status: 'in progress', tone: 'sand' },
     { id: 'formfactor', impact: 'From a tracking brief to an iPad MVP in one semester', tags: ['Design strategy', 'Framework', 'iPad MVP'], kind: ['Strategy'], title: 'I turned a tracking brief into a system people grow with', org: 'FormFactor', role: 'strategic and product design', metric: 'A strategy, a framework and an iPad MVP', blurb: 'FormFactor asked how fast new hires become productive. We said there is no finish line. I designed the system behind it, then Compass, an iPad product for the night shift.', href: 'formfactor-case-study.html', read: '12 min read', tone: 'sand' },
     { id: 'superhuman', impact: 'One program across 3 product ecosystems', tags: ['Design strategy', 'Journey mapping', 'Programs'], kind: ['Strategy'], title: 'I built a journeys program for a newly merged company', org: 'Superhuman, formerly Grammarly', role: 'design strategy', metric: '3 ecosystems, 1 program', blurb: 'After the rebrand, three products had three ways of measuring what users do. I designed a company-wide critical user journeys program to bridge the gaps.', href: null, status: 'coming soon', tone: 'blue' }
   ];
@@ -914,7 +915,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
   function Logo(p) {
     var kids = 'prady'.split('').map(function (c, i) { return h('span', { key: i, className: 'lt', style: { '--i': i } }, c); });
     kids.push(h('span', { key: 'd', className: 'dw', onClick: function (e) { if (p.onDot) { e.preventDefault(); e.stopPropagation(); p.onDot(); } } }, h('i', null, '.')));
-    return h(p.href ? 'a' : 'span', { className: 'mark logo', href: p.href, 'aria-label': p.href ? 'Prady, home' : undefined }, kids);
+    return h(p.href ? 'a' : 'span', { className: 'mark logo', href: p.href, 'aria-label': p.href ? 'Prady, home' : undefined, onClick: p.href ? function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); try { history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search); } catch (err) {} } : undefined }, kids);
   }
   function Tx(p) {
     var cls = 'tx' + (p.on ? ' on' : '');
@@ -958,13 +959,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
         h('h1', { className: 'ink-h', 'aria-label': LEAD.concat(MARK).join(' ') },
           LEAD.map(function (wd, i) { return h('span', { key: i, className: cls(i), 'aria-hidden': true }, wd + ' '); }),
           h('span', { className: 'brushed' + (marked ? ' on' : ''), 'aria-hidden': true }, MARK.map(function (wd, i) { return h('span', { key: i, className: cls(LEAD.length + i) }, wd + (i < MARK.length - 1 ? ' ' : '')); }))),
-        h('span', { className: 'note late' + (done ? ' on' : '') }, 'night shifts, NGOs, libraries, so far'),
         h('div', { className: 'cta late' + (early ? ' on' : ''), style: { justifyContent: 'center', marginTop: 10 } }, h(Hb, { on: true, size: 'big', onClick: go }, 'Explore'), h(Hb, { size: 'big', href: 'resume.html' }, 'Resume')),
         h('button', { type: 'button', className: 'skipx late' + (early ? ' on' : ''), onClick: go }, 'Skip intro')),
       h('span', { className: 'note', style: { fontSize: 19 } }, 'drawn by hand, built with care'));
   }
 
   /* ---------- work: title on one side, a looping snippet on the other ---------- */
+  var VERSIONS = { product: ['iucat', 'formfactor', 'dots', 'cities'], strategy: ['dots', 'formfactor', 'iucat', 'cities'] };
+  var VERSION = (function () { try { var v = new URLSearchParams(location.search).get('for'); return VERSIONS[v] ? v : 'default'; } catch (e) { return 'default'; } })();
+  var ORDER = VERSIONS[VERSION] || ['formfactor', 'dots', 'iucat', 'cities'];
+  try { if (window.gtag) gtag('event', 'portfolio_version', { version: VERSION }); } catch (e) {}
   function Work(props) {
     var f = useState('All'), filter = f[0], setFilter = f[1];
     var w = useState(false), alt = w[0], setAlt = w[1];
@@ -975,7 +979,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       h('div', { className: 'filters', role: 'group', 'aria-label': 'Filter projects' }, FILTERS.map(function (n) {
         return h(Tx, { key: n, on: n === filter, pressed: n === filter, onClick: function () { setFilter(n); } }, n);
       })),
-      shown.filter(function (p) { return p.href; }).map(function (p) {
+      (function () { var done = shown.filter(function (p) { return p.href; }).sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); }); return done.slice(0, 3); })().map(function (p) {
         return h('article', { key: p.id, className: 'wstack' },
           h(Demo, { id: p.id, tone: p.tone, href: p.href, onEgg: props.onEgg, read: p.read, label: 'Read the story: ' + p.title }),
           h('div', { className: 'wtext' },
@@ -985,14 +989,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
             h('span', { className: 'wtags' }, p.tags.map(function (t) { return h('span', { key: t, className: 'wtag' }, t); })),
             h(Hb, { size: 'sm', href: p.href }, 'Read the story')));
       }),
-      (function () { var soon = shown.filter(function (p) { return !p.href; }); return soon.length ? h('div', { className: 'soon' },
-        h('h3', { className: 'soonh' }, 'Coming soon'),
-        h('div', { className: 'soongrid' }, soon.map(function (p) {
+      (function () { var done = shown.filter(function (p) { return p.href; }).sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); }); var more = done.slice(3).concat(shown.filter(function (p) { return !p.href; })); return more.length ? h('div', { className: 'soon' },
+        h('h3', { className: 'soonh' }, 'More work'),
+        h('div', { className: 'soongrid' }, more.map(function (p) {
           return h('article', { key: p.id, className: 'wsoon' },
-            h(Demo, { id: p.id, tone: p.tone, onEgg: props.onEgg, label: 'Coming soon: ' + p.title }),
-            h('span', { className: 'wtitle' }, p.title),
-            h('span', { className: 'wmeta' }, p.org + ', ' + p.role));
-        }))) : null; })()));
+            h(Demo, { id: p.id, tone: p.tone, href: p.href, onEgg: props.onEgg, read: p.read, label: (p.href ? 'Read the story: ' : 'Coming soon: ') + p.title }),
+            p.href ? h('a', { className: 'wtitle', href: p.href }, p.title) : h('span', { className: 'wtitle' }, p.title),
+            h('span', { className: 'wmeta' }, p.href ? p.org + ', ' + p.impact.charAt(0).toLowerCase() + p.impact.slice(1) : p.org + ', ' + p.role));
+        }))) : null; })(),
+      h('div', { className: 'soon playgrid', id: 'play' },
+        h('h3', { className: 'soonh' }, 'Play'),
+        h('article', { className: 'wsoon' },
+          h('a', { href: 'pods.html', tabIndex: -1, 'aria-hidden': true }, h('img', { src: 'a/pods-gates.webp', alt: '', width: 1600, height: 1000, loading: 'lazy' })),
+          h('a', { className: 'wtitle', href: 'pods.html' }, 'I built a Bloomington you can cross by pod, with AR showing the way'),
+          h('span', { className: 'wmeta' }, 'Playable in your browser, made in Unity')))));
   }
 
   /* ---------- how I work: drag the dot around the loop ---------- */
@@ -1122,13 +1132,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       note ? h('div', { className: 'eggnote', key: note.k, role: 'status' }, note.t) : null,
       peek ? h('img', { className: 'peek', key: peek, src: 'a/funny.png', alt: '' }) : null,
       h('header', { className: 'wrap nav' },
-        h(Logo, { href: '#top', onDot: function () { egg('dot'); setPeek(Date.now()); } }),
+        h(Logo, { href: './', onDot: function () { egg('dot'); setPeek(Date.now()); } }),
         h('nav', { 'aria-label': 'Primary' }, h(Tx, { href: '#work' }, 'Work'), h(Tx, { href: '#how' }, 'Process'), h(Tx, { href: '#about' }, 'About'), h(Hb, { on: true, href: 'resume.html' }, 'Resume'))),
       h('main', { id: 'top' },
         h('div', { className: 'wrap hero' },
           h('div', { className: 'copy' },
             h('h1', { className: 'display' }, 'I find out how people actually work, then design\u00a0the ', h('span', { className: 'hl' }, 'product around it.')),
-            h('p', { className: 'lede' }, 'I’m Prady, a product and UX designer, looking for full-time roles from 2027.'),
+            h('p', { className: 'lede' }, 'I’m Prady, a product and UX designer who untangles messy systems. Open to full-time roles from 2027.'),
             h('div', { className: 'facts' }, h('span', { className: 'tag' }, 'MS HCI/d, Indiana University'), h('span', { className: 'tag' }, 'worked as Service Designer at Ooloi Labs')),
             h('div', { className: 'cta' }, h(Hb, { on: true, size: 'big', href: '#work' }, 'View projects'), h(Hb, { size: 'big', href: '#hello' }, 'Let’s connect'))),
           h(Me, { alt: 'Line drawing of Prady waving' }),
@@ -1139,8 +1149,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
         h('section', { id: 'about', className: 'aboutband band' }, h('div', { className: 'wrap about' },
           h('div', null,
             h(Say, { text: 'I don’t start with pixels. I start with the question nobody asked yet.' }),
-            h('p', { style: { marginTop: 22, maxWidth: '36em', color: '#45413A', fontSize: 19 } }, 'I went from creative kid to systems thinker. I stopped caring how things look and started obsessing over how they work.'),
-            h('div', { className: 'stages' }, h('span', { className: 'tag' }, 'creative kid'), h('img', { src: 'a/arrow.svg', alt: '', style: { width: 44 } }), h('span', { className: 'tag' }, 'product design'), h('img', { src: 'a/arrow.svg', alt: '', style: { width: 44 } }), h('span', { className: 'hl', style: { font: '400 22px var(--brush)', padding: '4px 14px' } }, 'systems thinking')),
+            h('p', { style: { marginTop: 22, maxWidth: '36em', color: '#45413A', fontSize: 19 } }, 'I’m from Bangalore. I studied product design in Hyderabad, then spent two years as a design researcher, running 100+ studies across 40+ factories. After that I led a platform for a national mentoring NGO. Now I’m doing my MS in HCI/d at Indiana University.'),
+            h('p', { style: { marginTop: 14, maxWidth: '36em', color: '#45413A', fontSize: 19 } }, 'What I push against: products designed from assumptions instead of from watching people work.'),
+            h('div', { className: 'stages' }, h('span', { className: 'tag' }, 'product design'), h('img', { src: 'a/arrow.svg', alt: '', style: { width: 44 } }), h('span', { className: 'tag' }, 'factory research'), h('img', { src: 'a/arrow.svg', alt: '', style: { width: 44 } }), h('span', { className: 'hl', style: { font: '400 22px var(--brush)', padding: '4px 14px' } }, 'systems thinking')),
             h('p', { className: 'note', style: { marginTop: 18, color: 'var(--ink)' } }, 'tools I reach for: Figma, Framer, a very large wall')),
           h('div', { className: 'portrait' }, h('img', { src: 'a/bust.png', alt: 'Line drawing portrait of Prady' }),
             h('span', { className: 'note', style: { left: '-6%', top: '2%', transform: 'rotate(-6deg)' } }, 'asks why, a lot')))),
@@ -1148,6 +1159,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;paddin
       h('footer', { className: 'wrap' }, h('span', null, '© 2026 Pradyumna Satheesh. MS HCI, Indiana University Bloomington.'), nFound ? h('span', { className: 'note', style: { fontSize: 20 } }, 'easter eggs found: ' + nFound + ' of 4') : null, h('span', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' } }, h(Tx, { onClick: replay }, 'Replay the intro'), h('a', { className: 'li', href: 'https://www.linkedin.com/in/pradyumnasatheesh', target: '_blank', rel: 'noopener' }, 'LinkedIn'), h('a', { className: 'li bh', href: 'https://www.behance.net/pradyumsach', target: '_blank', rel: 'noopener' }, 'Behance'), h(Hb, { on: true, href: 'mailto:' + EMAIL + '?subject=Hello%20Prady' }, 'Say hi'))));
   }
 
+  try { if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash); } catch (e) {}
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 })();
 </script>
